@@ -7,13 +7,10 @@ LICENSE file in the root directory of this source tree.
 """
 from .utils import (query,
                     decode,
-                    default_model,
-                    get_function,
-                    get_func_args,
-                    call_function)
+                    default_model)
 
 
-def message(messages=None, instructions=None, tools=None, **kwargs):
+def message(messages=None, instructions=None, **kwargs):
     """ A messages (Anthropic) API
         https://platform.cheaperinference.com/docs#messages-api
     """
@@ -39,7 +36,7 @@ def message(messages=None, instructions=None, tools=None, **kwargs):
     }
 
     result = query(payload, '/messages')
-    completion_message = result.get('content', {})
+    completion_message = result.get('content', [])
     thoughts, text, _ = decode(completion_message)
 
     return thoughts, text

@@ -240,7 +240,11 @@ def decode_output(output):
         if part_type == 'message':
             text = " ".join([chunk['text'] for chunk in part['content'] if chunk['type'] == 'output_text'])
         elif part_type == 'reasoning':
-            thoughts = " ".join([chunk['text'] for chunk in part['summary'] if chunk['type'] == 'summary_text'])
+            part_content = part.get('content', None)
+            if part_content:
+                thoughts = " ".join([chunk['text'] for chunk in part_content if chunk['type'] == 'reasoning_text'])
+            else:
+                thoughts = " ".join([chunk['text'] for chunk in part['summary'] if chunk['type'] == 'summary_text'])
     function_calls = [part for part in output if part['type'] == 'function_call']
     return thoughts, text, function_calls
 

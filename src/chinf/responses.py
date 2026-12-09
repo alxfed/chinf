@@ -47,7 +47,7 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
         # Query the API
         result = query(payload, '/responses')
         output = result.get('output', {})
-        payload['input'].append(output)
+        payload['input'].extend(output)
         thoughts, text, function_calls = decode_output(output)
 
         if function_calls:

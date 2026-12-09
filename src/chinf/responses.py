@@ -46,11 +46,9 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
     while True:
         # Query the API
         result = query(payload, '/responses')
-        # id of the response
-        # response_id = result['id']
-        completion_message = result['choices'][0]['message']
-        payload['input'].append(completion_message)
-        thoughts, text, function_calls = decode_output(result.get('output', {}))
+        output = result.get('output', {})
+        payload['input'].append(output)
+        thoughts, text, function_calls = decode_output(output)
 
         if function_calls:
             function_outputs_messages = []
@@ -73,7 +71,6 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
 
             # Now that all responses have been gathered
             # we can change the payload and send them back
-            # payload['previous_response_id'] = response_id
             payload['input'].extend(function_outputs_messages)
         else:
             break

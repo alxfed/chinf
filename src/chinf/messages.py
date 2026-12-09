@@ -52,6 +52,7 @@ def message(messages=None, instructions=None, tools=None, **kwargs):
     if tools:
         payload['tools'] = tools
         payload['parallel_tool_calls'] = True
+        payload['tool_choice'] = 'auto'
 
     while True:
         result = query(payload, '/messages')

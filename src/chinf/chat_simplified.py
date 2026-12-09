@@ -39,6 +39,8 @@ def chat_complete(messages=None, instructions=None, tools=None, **kwargs):
         thoughts = ''
         text = ''
 
+    thoughts = llm_soup_to_text(thoughts)
+
     return thoughts, text
 
 

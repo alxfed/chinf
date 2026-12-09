@@ -7,7 +7,8 @@ LICENSE file in the root directory of this source tree.
 """
 from .utils import (query,
                     decode,
-                    default_model)
+                    default_model,
+                    llm_soup_to_text)
 
 
 def message(messages=None, instructions=None, **kwargs):
@@ -38,6 +39,8 @@ def message(messages=None, instructions=None, **kwargs):
     result = query(payload, '/messages')
     completion_message = result.get('content', [])
     thoughts, text, _ = decode(completion_message)
+
+    thoughts = llm_soup_to_text(thoughts)
 
     return thoughts, text
 

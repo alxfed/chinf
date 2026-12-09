@@ -9,7 +9,8 @@ from .utils import (query,
                     default_model,
                     get_function,
                     get_func_args,
-                    call_function)
+                    call_function,
+                    llm_soup_to_text)
 
 
 def get_weather(location):
@@ -79,6 +80,8 @@ def chat_complete(messages=None, instructions=None, tools=None, **kwargs):
                 instruction_and_contents.append(tool_message)
         else:
             break
+
+    thoughts = llm_soup_to_text(thoughts)
 
     return thoughts, text
 

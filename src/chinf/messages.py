@@ -10,7 +10,8 @@ from .utils import (query,
                     default_model,
                     get_function,
                     get_func_args,
-                    call_function)
+                    call_function,
+                    llm_soup_to_text)
 
 
 def get_weather(location):
@@ -27,10 +28,6 @@ def message(messages=None, instructions=None, tools=None, **kwargs):
 
     # contents can come in kwards or as an argument
     messages            = kwargs.get('messages', messages)
-
-    # add contents and user text to the first (instruction) message
-    # first_message.extend(messages)
-    # instruction_and_contents = first_message
 
     payload = {
         'model':                    kwargs.get('model', default_model),
@@ -82,6 +79,8 @@ def message(messages=None, instructions=None, tools=None, **kwargs):
 
         else:
             break
+
+    thoughts = llm_soup_to_text(thoughts)
 
     return thoughts, text
 

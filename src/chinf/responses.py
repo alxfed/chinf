@@ -10,7 +10,8 @@ from .utils import (query,
                     get_function,
                     get_func_args,
                     call_function,
-                    decode_output)
+                    decode_output,
+                    llm_soup_to_text)
 
 
 def get_weather(location):
@@ -74,6 +75,8 @@ def respond(messages=None, instructions=None, tools=None, **kwargs):
             payload['input'].extend(function_outputs_messages)
         else:
             break
+
+    thoughts = llm_soup_to_text(thoughts)
 
     return thoughts, text
 

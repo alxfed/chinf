@@ -13,21 +13,20 @@ import re
 import html
 
 
-# The configuration.
 api_key = environ.get("CHINF_API_KEY", '')
 default_model = environ.get("CHINF_DEFAULT_MODEL", 'gpt-5.6-luna')
 api_base = environ.get("CHINF_API_BASE", "https://api.cheaperinference.com/v1")
+
 # Batch configuration.
 default_batch_model = environ.get("CHINF_DEFAULT_BATCH_MODEL", 'claude-haiku-4.5-batch')
 batch_api_base = environ.get("CHINF_BATCH_API_BASE", "https://api.cheaperinference.com/v4/ai/batch")
 
-# Set the mandatory headers
+# Set headers
 headers = {
     "Content-Type": "application/json",
     "Authorization": f"Bearer {api_key}",
     "X-Api-Key": api_key,
     "X-CI-Model-Lock": True,
-    # "Anthropic-Version": "2023-06-01",
     "User-Agent": "chinf"
 }
 
@@ -99,19 +98,20 @@ def query(payload, url_suffix, base_url=api_base):
     try:
         # Execute the request
         with urllib.request.urlopen(req, timeout=3000) as response:
+            response_headers = dict(response.headers)
             response_data = response.read().decode('utf-8')
             output = json.loads(response_data)
         return output
 
     except urllib.error.HTTPError as e:
-        # Handle HTTP errors (e.g., 401 Unauthorized, 400 Bad Request)
+        # HTTP errors
         error_info = e.read().decode('utf-8', errors='ignore')
         print(f"HTTP Error {e.code}: {e.reason}")
         print(f"Error Details: {error_info}")
         return {}
 
     except urllib.error.URLError as e:
-        # Handle network/connection errors
+        # Network/connection errors
         print(f"Failed to reach the server: {e.reason}")
         return {}
 
@@ -119,10 +119,6 @@ def query(payload, url_suffix, base_url=api_base):
 def start_batch_query(payload, **kwargs):
     """ Start batch processing by a query.
     """
-    # Read model from kwargs or substitute the default into the header and on.
-    model = kwargs.get("model", default_batch_model)
-    # batch_headers["ai-model-id"] = model
-
     # Convert data dictionary to JSON and encode it to bytes
     data_bytes = json.dumps(payload).encode('utf-8')
     # Create the Request object

@@ -1,5 +1,5 @@
 # Chinf
-API calls to Cheap Inference without dependencies.
+API calls to Cheaper Inference without dependencies.
 <pre>
   pip install chinf
 </pre>

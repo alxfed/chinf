@@ -350,3 +350,29 @@ def llm_soup_to_text(llm_response):
 
     return text
 
+def models_list():
+    # Convert data dictionary to JSON and encode it to bytes
+    req = urllib.request.Request(
+        f'{api_base}/models',
+        headers=headers,
+        method="GET")
+    # Try to query
+    try:
+        # Execute the request
+        with urllib.request.urlopen(req, timeout=3000) as response:
+            response_headers = dict(response.headers)
+            response_data = response.read().decode('utf-8')
+            output = json.loads(response_data)
+        return output
+
+    except urllib.error.HTTPError as e:
+        # HTTP errors
+        error_info = e.read().decode('utf-8', errors='ignore')
+        print(f"HTTP Error {e.code}: {e.reason}")
+        print(f"Error Details: {error_info}")
+        return {}
+
+    except urllib.error.URLError as e:
+        # Network/connection errors
+        print(f"Failed to reach the server: {e.reason}")
+        return {}
